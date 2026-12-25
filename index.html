@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yuvaraj, product designer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yuvaraj is a product designer in Bangalore. Six recent products you can play with before you read about them, plus print and student work.">
+<meta property="og:site_name" content="Urek">
+<meta property="og:title" content="Yuvaraj, product designer">
+<meta property="og:description" content="Work you can use before you read about it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f23c1d'/%3E%3Cg fill='%23fff'%3E%3Crect x='12.6' y='7.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='42.6' y='7.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='12.6' y='17.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='42.6' y='17.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='12.6' y='27.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='42.6' y='27.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='12.6' y='37.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='42.6' y='37.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='22.6' y='47.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='32.6' y='47.6' width='8.8' height='8.8' rx='1.6'/%3E%3Crect x='42.6' y='47.6' width='8.8' height='8.8' rx='1.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="work.css">
+<script>
+  // Decide the lights before first paint, so the page never flashes.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('lights'); } catch (e) {}
+    var theme = document.documentElement.dataset.theme;
+    var dark = saved ? saved === 'off' : theme === 'dark'; // lights start on
+    document.documentElement.dataset.lights = dark ? 'off' : 'on';
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<div class="intro" aria-hidden="true"></div>
+
+<nav class="bar" aria-label="Main">
+  <a class="cell mark" href="#top" aria-label="Urek, back to top"><span data-logo></span></a>
+  <div class="cell links">
+    <a href="#top" data-nav="top">Desk,</a> <a href="#work" data-nav="work">Work,</a> <a href="#about" data-nav="about">About,</a> <a href="#contact" data-nav="contact">Contact</a>
+  </div>
+  <div class="cell say" aria-hidden="true"><i class="fill"></i><span class="line"><b></b> <em></em></span></div>
+  <div class="cell tools">
+    <button type="button" id="tidyBtn" aria-pressed="false">Tidy up</button>
+    <button type="button" id="lightsBtn" aria-pressed="false">Lights off</button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero" id="top" data-bar="hero" data-nav-id="top">
+    <h1 id="headline"></h1>
+  </header>
+
+  <section class="work" id="work" data-nav-id="work" data-bar="mid" aria-label="Work"></section>
+
+  <section class="work" id="paper" data-nav-id="work" data-bar="mid" aria-label="Print work"></section>
+
+  <section class="work" id="early" data-nav-id="work" data-bar="top" data-say="Design school" data-sub="Four projects, on Behance" aria-label="Student work"></section>
+
+  <section class="belief" id="belief" data-bar="top" data-say="In between" data-sub="A short word on why">
+    <div class="pin"><p id="belief-text"></p></div>
+  </section>
+
+  <section class="verbs" id="how" data-bar="top" data-nav-id="about" data-say="How I work" data-sub="Four habits, in order">
+    <ul id="verbs"></ul>
+  </section>
+
+  <section class="about" id="about" data-bar="top" data-nav-id="about" data-say="About" data-sub="The person behind the desk"></section>
+
+  <section class="contact" id="contact" data-bar="top" data-nav-id="contact" data-say="Contact" data-sub="Press the big one">
+    <h2 id="contact-title"></h2>
+    <button type="button" class="hello" id="hello"><span>Say hello</span></button>
+    <p class="mail"><span id="mail"></span><span id="copied" role="status"></span></p>
+  </section>
+</main>
+
+<footer data-bar="top" data-nav-id="contact" data-say="The end" data-sub="Thanks for scrolling">
+  <div class="foot" id="foot"></div>
+  <div class="bigname" id="bigname" aria-hidden="true"></div>
+</footer>
+
+<div class="desk" id="desk" aria-hidden="true"><canvas></canvas></div>
+<div class="hint" id="hint" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous"></script>
+<script src="smooth.js"></script>
+<script src="logo.js"></script>
+<script src="content.js"></script>
+<script src="work/sizes.js"></script>
+<script src="worlds.js"></script>
+<script src="print.js"></script>
+<script src="app.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>
