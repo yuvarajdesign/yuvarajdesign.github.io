@@ -143,12 +143,13 @@
       }; draw(0);
       const ring = new T.Mesh(new T.RingGeometry(63, 99, 128), new T.MeshStandardMaterial({ map: t, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); { const P = ring.geometry.attributes.position, uv = ring.geometry.attributes.uv; for (let i = 0; i < P.count; i++) uv.setXY(i, P.getX(i) / 208 + .5, P.getY(i) / 208 + .5); } ring.position.z = 13.75; ring.receiveShadow = true;
       g.add(part('dial', 'base'), ring, cap); let a = 0, v = 0, det = 0, held = false;
-      Page.onWord.push((w) => { const cur = ((det % n) + n) % n; det += ((w - cur + n + Math.floor(n / 2)) % n) - Math.floor(n / 2); draw(w); });
+      Page.onWord.push((w) => { const cur = ((det % n) + n) % n; det += ((w - cur + n + Math.floor(n / 2)) % n) - Math.floor(n / 2); });
+      const light = () => { const w = ((Math.round(a / step) % n) + n) % n; if (w !== lit) draw(w); }; // the red word is always the one the pointer is on
       const near = () => { const d = Math.round(a / step); if (d !== det) { det = d; Page.setWord(det, true); } };
       return { g, out: disc(104), hit: [[0, 0, 105]], say: (p) => (p === 'cap' ? 'Turn me: last word' : 'Turn the knob'), at: (p) => (Math.hypot(p.x, p.y) < 64 ? 'cap' : null),
         work: { cap(p, o) { const q = Math.atan2(p.y, p.x); let d = q - o.grab.q; d = Math.atan2(Math.sin(d), Math.cos(d)); o.grab.q = q; a -= d; held = true; near(); }, up() { held = false; } }, grabPart: (p) => ({ q: Math.atan2(p.y, p.x) }),
         wheel(d) { det += d; Page.setWord(det, true); },
-        tick(dt) { if (held) { cap.rotation.z = -a; return true; } v += (det * step - a) * 260 * dt; v *= Math.exp(-17 * dt); a += v * dt; cap.rotation.z = -a; return Math.abs(v) > .004 || Math.abs(det * step - a) > .002; } };
+        tick(dt) { if (held) { cap.rotation.z = -a; light(); return true; } v += (det * step - a) * 260 * dt; v *= Math.exp(-17 * dt); a += v * dt; cap.rotation.z = -a; light(); return Math.abs(v) > .004 || Math.abs(det * step - a) > .002; } };
     },
     arrow() {
       const g = new T.Group(); g.add(part('arrow', 'base'));
